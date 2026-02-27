@@ -150,14 +150,14 @@ EXERCISE 1: Predict the Order
 -----------------------------
 What order will these print? Write your answer, then run in console.
 
+
+
+Your answer: _A__, __D_, _C__, _B__
+*/
 console.log('A');
 setTimeout(() => console.log('B'), 1000);
 setTimeout(() => console.log('C'), 0);
 console.log('D');
-
-Your answer: ___, ___, ___, ___
-*/
-
 
 /*
 EXERCISE 2: Create a Stopwatch
@@ -166,22 +166,31 @@ Create a stopwatch that counts UP instead of down.
 - Starts at 0
 - Increases every second
 - Can be started, stopped, and reset
+*/
 
 let stopwatchTime = 0;
 let stopwatchInterval = null;
 
 function startStopwatch() {
-    // Your code here
+    if (stopwatchInterval !== null) return;
+
+    stopwatchInterval = setInterval(() => {
+        stopwatchTime++;
+        stopwatchDisplay.textContent = stopwatchTime;
+    }, 1000);
 }
 
 function stopStopwatch() {
-    // Your code here
+    clearInterval(stopwatchInterval);
+    stopwatchInterval = null;
 }
 
 function resetStopwatch() {
-    // Your code here
+    clearInterval(stopwatchInterval);
+    stopwatchInterval = null;
+    stopwatchTime = 0;
+    stopwatchDisplay.textContent = '0';
 }
-*/
 
 
 /*
@@ -191,4 +200,18 @@ Make text that blinks (shows/hides) every 500ms.
 Use setInterval and toggle the visibility.
 
 Hint: element.style.visibility = 'hidden' or 'visible'
+
 */
+const blinkingText = document.querySelector('#blinking-text');
+
+let isVisible = true;
+
+setInterval(() => {
+    if (isVisible) {
+        blinkingText.style.visibility = 'hidden';
+    } else {
+        blinkingText.style.visibility = 'visible';
+    }
+
+    isVisible = !isVisible;
+}, 500);

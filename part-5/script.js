@@ -266,7 +266,13 @@ try {
 Answer: _______________
 Why: _______________
 */
-
+setTimeout(() => {
+    try {
+        throw new Error('Delayed error!');
+    } catch (error) {
+        console.log('Caught:', error.message);
+    }
+}, 1000);
 
 /*
 EXERCISE 2: Create a Safe Parser
@@ -283,8 +289,18 @@ function safeJsonParse(str) {
 console.log(safeJsonParse('{"a": 1}'));  // {a: 1}
 console.log(safeJsonParse('invalid'));   // null
 */
+function safeJsonParse(str) {
+    try {
+        return JSON.parse(str);
+    } catch (error) {
+        return null;
+    }
+}
+console.log(safeJsonParse('{"a": 1}'));  
+// {a: 1}
 
-
+console.log(safeJsonParse('invalid'));   
+// null
 /*
 EXERCISE 3: Create Your Own Error Class
 ---------------------------------------
@@ -298,3 +314,22 @@ function validateEmail(email) {
     // Throw InvalidEmailError if email doesn't contain @
 }
 */
+class InvalidEmailError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = 'InvalidEmailError';
+    }
+}
+
+function validateEmail(email) {
+    if (!email.includes('@')) {
+        throw new InvalidEmailError('Email must contain @');
+    }
+    return true;
+}
+try {
+    validateEmail('testexample.com');
+} catch (error) {
+    console.log(error.name);      // InvalidEmailError
+    console.log(error.message);   // Email must contain @
+}

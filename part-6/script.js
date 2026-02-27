@@ -214,6 +214,20 @@ ageInput.addEventListener('input', () => {
     // Your code here
 });
 */
+const ageInput = document.querySelector('#age');
+const ageError = document.querySelector('#age-error');
+
+ageInput.addEventListener('input', () => {
+    const value = Number(ageInput.value);
+
+    const isValid = value >= 1 && value <= 120;
+
+    // Add class based on validity
+    ageInput.className = isValid ? 'valid' : 'invalid';
+
+    // Show or hide error
+    ageError.className = isValid ? 'error-msg' : 'error-msg show';
+});
 
 
 /*
@@ -231,7 +245,10 @@ function validateUsername(username) {
     // Return true if valid, false if not
 }
 */
-
+function validateUsername(username) {
+    const usernameRegex = /^[a-zA-Z][a-zA-Z0-9_]{2,19}$/;
+    return usernameRegex.test(username);
+}
 
 /*
 EXERCISE 3: Date Formatter
@@ -243,3 +260,22 @@ dateInput.addEventListener('input', (e) => {
     // Your code here
 });
 */
+const dateInput = document.querySelector('#date');
+
+dateInput.addEventListener('input', (e) => {
+
+    // Remove non-digits
+    let value = e.target.value.replace(/\D/g, '');
+
+    // Limit to 8 digits (MMDDYYYY)
+    value = value.substring(0, 8);
+
+    if (value.length >= 5) {
+        value = `${value.slice(0,2)}/${value.slice(2,4)}/${value.slice(4)}`;
+    } 
+    else if (value.length >= 3) {
+        value = `${value.slice(0,2)}/${value.slice(2)}`;
+    }
+
+    e.target.value = value;
+});

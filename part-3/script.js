@@ -246,11 +246,19 @@ EXERCISE 1: Fetch Comments
 Fetch comments for post ID 1.
 API: https://jsonplaceholder.typicode.com/posts/1/comments
 
-async function fetchComments() {
-    // Your code here
-    // Log how many comments were fetched
-}
+
 */
+async function fetchComments() {
+    try {
+        const response = await fetch('https://jsonplaceholder.typicode.com/posts/1/comments');
+        const comments = await response.json();
+
+        console.log(`Fetched ${comments.length} comments`);
+    } catch (error) {
+        console.log('Error:', error.message);
+    }
+}
+fetchComments();
 
 
 /*
@@ -261,7 +269,21 @@ https://jsonplaceholder.typicode.com/users/999
 
 Hint: Check response.ok before calling response.json()
 */
+async function fetchInvalidUser() {
+    try {
+        const response = await fetch('https://jsonplaceholder.typicode.com/users/999');
 
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        const data = await response.json();
+        console.log(data);
+    } catch (error) {
+        console.log('Caught Error:', error.message);
+    }
+}
+fetchInvalidUser();
 
 /*
 EXERCISE 3: Fetch Multiple Resources
@@ -276,3 +298,20 @@ async function fetchBoth() {
     // Your code here
 }
 */
+async function fetchBoth() {
+    try {
+        const [usersRes, postsRes] = await Promise.all([
+            fetch('https://jsonplaceholder.typicode.com/users'),
+            fetch('https://jsonplaceholder.typicode.com/posts')
+        ]);
+
+        const users = await usersRes.json();
+        const posts = await postsRes.json();
+
+        console.log(`Users count: ${users.length}`);
+        console.log(`Posts count: ${posts.length}`);
+    } catch (error) {
+        console.log('Error:', error.message);
+    }
+}
+fetchBoth();

@@ -79,7 +79,7 @@ function showToast(message, type = 'success') {
     toast.className = `toast ${type}`;
     toast.textContent = message;
     toastContainer.appendChild(toast);
-    setTimeout(() => toast.remove(), 3000);
+    setTimeout(() => toast.remove(), 5000);
 }
 
 
@@ -537,3 +537,20 @@ if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
 
 Hint: Look at how the darkModeBtn click handler works
 */
+document.addEventListener('keydown', (e) => {
+
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault();
+        handleSave();
+    }
+
+    if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
+        e.preventDefault();
+
+        darkMode = !darkMode;
+        document.body.classList.toggle('dark-mode', darkMode);
+        darkModeBtn.textContent = darkMode ? '☀️ Light Mode' : '🌙 Dark Mode';
+        localStorage.setItem(THEME_KEY, JSON.stringify(darkMode));
+    }
+
+});

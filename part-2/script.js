@@ -209,7 +209,7 @@ EXERCISE 1: Create Your Own Promise
 -----------------------------------
 Create a function that returns a Promise.
 It should resolve with "Hello!" after 1 second.
-
+*/
 function sayHello() {
     return new Promise((resolve, reject) => {
         // Your code here
@@ -218,14 +218,14 @@ function sayHello() {
 
 // Test it:
 sayHello().then(message => console.log(message));
-*/
+
 
 
 /*
 EXERCISE 2: Convert to async/await
 ----------------------------------
 Convert this .then() code to async/await:
-
+*/
 function fetchData() {
     return step(1, 1000)
         .then(result => {
@@ -239,9 +239,13 @@ function fetchData() {
 
 // Your async/await version:
 async function fetchDataAsync() {
-    // Your code here
+    const result1 = await step(1, 1000);
+    console.log(result1);
+
+    const result2 = await step(2, 1000);
+    console.log(result2);
 }
-*/
+
 
 
 /*
@@ -249,6 +253,7 @@ EXERCISE 3: Promise.all with Error
 ----------------------------------
 What happens if one promise in Promise.all fails?
 Test it:
+*/
 
 Promise.all([
     Promise.resolve('A'),
@@ -257,6 +262,6 @@ Promise.all([
 ])
 .then(results => console.log(results))
 .catch(error => console.log('Caught:', error));
-
+/*
 What gets logged? _______________
 */

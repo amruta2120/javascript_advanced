@@ -317,7 +317,29 @@ async function createComment(postId, name, email, body) {
     // Your code here
 }
 */
+async function createComment(postId, name, email, body) {
+    try {
+        const response = await fetch('https://jsonplaceholder.typicode.com/comments', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                postId: postId,
+                name: name,
+                email: email,
+                body: body
+            })
+        });
 
+        const data = await response.json();
+        console.log('Comment Created:', data);
+        return data;
+
+    } catch (error) {
+        console.error('Error creating comment:', error.message);
+    }
+}
 
 /*
 EXERCISE 2: What's the Difference?
@@ -349,3 +371,22 @@ const debouncedSearch = debounce((query) => {
     console.log('Searching:', query);
 }, 300);
 */
+function debounce(func, delay) {
+    let timeout;
+
+    return function(...args) {
+        clearTimeout(timeout);
+
+        timeout = setTimeout(() => {
+            func.apply(this, args);
+        }, delay);
+    };
+}
+
+const debouncedSearch = debounce((query) => {
+    console.log('Searching:', query);
+}, 300);
+
+searchInput.addEventListener('input', (e) => {
+    debouncedSearch(e.target.value);
+});

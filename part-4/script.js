@@ -251,6 +251,23 @@ console.log(saved[0]);     // What does this print?
 Fix: _______________
 */
 
+// const colors = ['red', 'green', 'blue'];
+// localStorage.setItem('colors', colors);
+
+// const saved = localStorage.getItem('colors');
+// console.log(saved);
+// console.log(saved[0]);
+
+const colors = ['red', 'green', 'blue'];
+
+// Convert to string
+localStorage.setItem('colors', JSON.stringify(colors));
+
+// Convert back to array
+const saved = JSON.parse(localStorage.getItem('colors'));
+
+console.log(saved);        // ['red','green','blue']
+console.log(saved[0]); 
 
 /*
 EXERCISE 2: Build a To-Do List
@@ -277,8 +294,31 @@ function removeTodo(index) {
     // Remove todo at index and save
 }
 */
+let todos = [];
 
+function loadTodos() {
+    const saved = localStorage.getItem('todos');
+    if (saved) {
+        todos = JSON.parse(saved);
+    }
+}
 
+function saveTodos() {
+    localStorage.setItem('todos', JSON.stringify(todos));
+}
+
+function addTodo(text) {
+    if (!text) return;
+
+    todos.push(text);
+    saveTodos();
+}
+
+function removeTodo(index) {
+    todos.splice(index, 1);
+    saveTodos();
+}
+loadTodos();
 /*
 EXERCISE 3: Theme Preference
 ----------------------------
@@ -297,3 +337,17 @@ function loadTheme() {
 
 // Call loadTheme on page load
 */
+function setTheme(theme) {
+    document.body.className = theme;  // Apply theme
+    localStorage.setItem('theme', theme);  // Save theme
+}
+
+function loadTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+        document.body.className = savedTheme;
+    }
+}
+
+// Run when page loads
+loadTheme();
